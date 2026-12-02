@@ -1,0 +1,25 @@
+{
+  "name": "kane-qe-skills",
+  "version": "0.1.0",
+  "description": "Ask Claude about your kane-cli (KaneAI) runs: what a run is doing, why a test failed and where its evidence is, how much of your requirements is designed and proven, and a test for what Claude just changed. Skills only: no hooks, no MCP server, no code.",
+  "author": {
+    "name": "TestMu AI",
+    "url": "https://www.testmuai.com"
+  },
+  "homepage": "https://github.com/LambdaTest/kane-claude-plugin",
+  "repository": "https://github.com/LambdaTest/kane-claude-plugin",
+  "documentationUrl": "https://www.testmuai.com/docs/kane-cli-claude-code-plugin",
+  "privacyPolicyUrl": "https://www.testmuai.com/legal/privacy/",
+  "termsOfServiceUrl": "https://www.testmuai.com/legal/terms-of-service/",
+  "supportUrl": "https://www.testmuai.com/contact-us/",
+  "license": "MIT",
+  "keywords": [
+    "kaneai",
+    "kane-cli",
+    "testmu-ai",
+    "testing",
+    "qa",
+    "browser-testing",
+    "e2e"
+  ]
+}

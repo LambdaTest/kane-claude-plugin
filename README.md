@@ -98,7 +98,9 @@ People get it with `claude plugin update kane-qe@lambdatest` (or by auto-update)
 
 ### 4. Submit it to Anthropic's plugin directory
 
-To list kane-qe in the plugin directory on claude.ai, so anyone can find and enable it:
+The directory accepts mods (a `modules` entry in `hooks.json`) and code files such as `.ts` only from Verified organizations. TestMu AI is not one yet, so the directory refused kane-qe 2.0.0 on Nov 12. The folder to submit is **`kane-qe-skills/`**: the same help as three skills, in Markdown only (Markdown, JSON, a PNG icon and the license). Its README says what it reads, runs and sends. Submit it from this repository, the `kane-qe-skills` folder and `main`, and validate it in the portal before submitting.
+
+The steps below are for kane-qe itself, once TestMu AI is a Verified organization. To list kane-qe in the plugin directory on claude.ai, so anyone can find and enable it:
 
 1. Make sure `claude plugin validate kane-qe --strict` passes, `plugin.json` has `name`, `version`, `description`, `author`, `homepage`, `repository`, `documentationUrl`, `privacyPolicyUrl` and `termsOfServiceUrl` (the portal shows the last three on the listing), the plugin folder has a `README.md`, and `.claude-plugin/icon.png` is the square icon you want (all true today). The portal takes the icon only the first time the plugin is saved or submitted; changing it later does not change the listing.
 2. Open [claude.ai/directory/manage](https://claude.ai/directory/manage) (a paid plan; for an organization, the Owner role) and follow *Submit a plugin*. The steps are in [Submit a plugin](https://claude.com/docs/plugins/submit).
