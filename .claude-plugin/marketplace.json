@@ -21,6 +21,21 @@
         "qa",
         "browser-testing"
       ]
+    },
+    {
+      "name": "kane-qe-skills",
+      "source": "./kane-qe-skills",
+      "description": "Skills only: ask Claude about your kane-cli (KaneAI) runs, failures and evidence, requirement coverage, and a browser test of what Claude just changed. No hooks, no MCP server, no code.",
+      "version": "0.1.0",
+      "category": "testing",
+      "keywords": [
+        "kaneai",
+        "kane-cli",
+        "testmu-ai",
+        "testing",
+        "qa",
+        "browser-testing"
+      ]
     }
   ]
 }

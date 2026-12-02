@@ -17,6 +17,8 @@ jobs:
         run: npm install -g @anthropic-ai/claude-code
       - name: Validate the mod
         run: claude plugin validate kane-qe
+      - name: Validate the skills-only plugin
+        run: claude plugin validate kane-qe-skills
       - name: Validate the marketplace
         run: claude plugin validate .
       - name: Run the mod's tests
