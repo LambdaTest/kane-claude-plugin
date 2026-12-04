@@ -23,7 +23,7 @@
   "interface": {
     "displayName": "Kane QE Skills",
     "shortDescription": "KaneAI test runs and coverage",
-    "longDescription": "Ask about your kane-cli (KaneAI) testing from TestMu AI (formerly LambdaTest). Three skills: kane-run-status reads kane-cli's files on your machine and reports a run's state, its steps, kane-cli's verdict on a failure and where the evidence pack is. kane-test-change reads your diff, finds a saved kane-cli test that covers it or drafts one objective, shows what a run sends to TestMu AI, and runs it only after you say yes. kane-assurance reports designed and proven requirement coverage per use case. Requires kane-cli and a TestMu AI account; runs use KaneAI credits.",
+    "longDescription": "Ask about your kane-cli (KaneAI) testing from TestMu AI (formerly LambdaTest). Three skills: kane-run-status reads kane-cli's files on your machine and reports a run's state, its steps, kane-cli's verdict on a failure and where the evidence pack is. kane-test-change reads your diff, finds a saved kane-cli test that covers it or drafts one objective, shows what a run sends to TestMu AI, and runs it only after you say yes. kane-assurance reports designed and proven requirement coverage per use case. Requires kane-cli and a TestMu AI account.",
     "developerName": "TestMu AI",
     "category": "Developer Tools",
     "capabilities": ["Read", "Write"],
