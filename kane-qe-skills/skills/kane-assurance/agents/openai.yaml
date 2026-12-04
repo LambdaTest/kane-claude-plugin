@@ -1,5 +1,0 @@
-interface:
-  display_name: "Kane assurance"
-  short_description: "Report designed and proven requirement coverage"
-policy:
-  allow_implicit_invocation: true
