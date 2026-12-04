@@ -1,7 +1,0 @@
-# A run sends data to TestMu AI and uses KaneAI credits, so this skill runs
-# only when the user calls it by name ($kane-test-change or @kane-test-change).
-interface:
-  display_name: "Kane test change"
-  short_description: "Test what changed with kane-cli, after your yes"
-policy:
-  allow_implicit_invocation: false

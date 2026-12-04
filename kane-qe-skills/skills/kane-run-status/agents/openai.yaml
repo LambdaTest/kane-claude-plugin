@@ -1,5 +1,0 @@
-interface:
-  display_name: "Kane run status"
-  short_description: "Report a kane-cli run, its verdict and evidence"
-policy:
-  allow_implicit_invocation: true
