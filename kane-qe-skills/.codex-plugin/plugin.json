@@ -1,6 +1,6 @@
 {
   "name": "kane-qe-skills",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Ask about your kane-cli (KaneAI) runs: what a run is doing, why a test failed and where its evidence is, how much of your requirements is designed and proven, and a browser test for what you just changed. Skills only: no hooks, no MCP server, no code.",
   "author": {
     "name": "TestMu AI",
