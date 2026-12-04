@@ -20,6 +20,15 @@ In Claude Code:
 /plugin install kane-qe-skills --marketplace LambdaTest/kane-claude-plugin
 ```
 
+In Codex, or the ChatGPT desktop app, install **Kane QE Skills** from the plugin directory once it is listed, or add this repository as a marketplace:
+
+```
+codex plugin marketplace add LambdaTest/kane-claude-plugin
+codex plugin add kane-qe-skills@kane-claude-plugin
+```
+
+The skills drive kane-cli on your machine, so in ChatGPT they work only in the desktop app (the listing shows **Desktop only**).
+
 ## What it reads on your machine
 
 - `~/.testmuai/kaneai/sessions/active/<pid>.json`: the pointer kane-cli keeps while a run is live

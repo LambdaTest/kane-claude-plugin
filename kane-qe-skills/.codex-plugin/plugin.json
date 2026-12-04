@@ -1,0 +1,42 @@
+{
+  "name": "kane-qe-skills",
+  "version": "0.1.0",
+  "description": "Ask about your kane-cli (KaneAI) runs: what a run is doing, why a test failed and where its evidence is, how much of your requirements is designed and proven, and a browser test for what you just changed. Skills only: no hooks, no MCP server, no code.",
+  "author": {
+    "name": "TestMu AI",
+    "url": "https://www.testmuai.com"
+  },
+  "homepage": "https://github.com/LambdaTest/kane-claude-plugin",
+  "repository": "https://github.com/LambdaTest/kane-claude-plugin",
+  "license": "MIT",
+  "keywords": [
+    "kaneai",
+    "kane-cli",
+    "testmu-ai",
+    "testing",
+    "qa",
+    "browser-testing",
+    "e2e"
+  ],
+  "skills": "./skills/",
+  "requires_local_executor": true,
+  "interface": {
+    "displayName": "Kane QE Skills",
+    "shortDescription": "KaneAI test runs and coverage",
+    "longDescription": "Ask about your kane-cli (KaneAI) testing from TestMu AI (formerly LambdaTest). Three skills: kane-run-status reads kane-cli's files on your machine and reports a run's state, its steps, kane-cli's verdict on a failure and where the evidence pack is. kane-test-change reads your diff, finds a saved kane-cli test that covers it or drafts one objective, shows what a run sends to TestMu AI, and runs it only after you say yes. kane-assurance reports designed and proven requirement coverage per use case. Requires kane-cli and a TestMu AI account; runs use KaneAI credits.",
+    "developerName": "TestMu AI",
+    "category": "Developer Tools",
+    "capabilities": ["Read", "Write"],
+    "websiteURL": "https://www.testmuai.com/kane-cli/",
+    "supportURL": "https://www.testmuai.com/contact-us/",
+    "privacyPolicyURL": "https://www.testmuai.com/legal/privacy/",
+    "termsOfServiceURL": "https://www.testmuai.com/legal/terms-of-service/",
+    "defaultPrompt": [
+      "Did my last kane test pass?",
+      "Test my last change with kane",
+      "How much of the PRD is covered?"
+    ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}
