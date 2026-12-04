@@ -1,0 +1,21 @@
+{
+  "name": "kane-claude-plugin",
+  "interface": {
+    "displayName": "Kane QE by TestMu AI"
+  },
+  "plugins": [
+    {
+      "name": "kane-qe-skills",
+      "source": {
+        "source": "local",
+        "path": "./kane-qe-skills"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE",
+        "products": ["CODEX"]
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
