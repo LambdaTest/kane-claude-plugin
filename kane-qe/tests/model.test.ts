@@ -542,6 +542,69 @@ describe('assurance from cover gaps', () => {
     })
   })
 
+  test('a rollup_version 2 document (kane-cli 0.10 and later)', () => {
+    const v2 = (coverage: Record<string, unknown>, ucCoverage: Record<string, unknown>) =>
+      JSON.stringify({
+        stage: 'all',
+        rollup_version: 2,
+        coverage,
+        designed: { usecases: 2, of: 2 },
+        design_completeness: { acs_designed: '13/16', usecases_complete: '1/2', ucs_needing_scenarios: 1 },
+        usecases: [
+          {
+            id: 'uc-3',
+            title: 'Find a product by name',
+            risk: 'med',
+            coverage: ucCoverage,
+            designed: { criteria: 5, of: 6 },
+            design_completeness: { status: 'partial' },
+            stale_acs: 0,
+            pending: [{ ref: 'ac-24', id: 'ac-24', title: 'A nonblank search counts its results', stage: 'cover', kind: 'covered-not-run', why: 'a covering test exists but has not run yet', ready_command: 'kane-cli testrun run' }],
+          },
+          { id: null, title: 'Saved addresses', coverage: { pct: 0, state: 'not_designed', criteria: 0, proven: 0 }, designed: { criteria: 0, of: 0 }, stale_acs: 0, pending: [] },
+        ],
+        other: [],
+      })
+    const cases = [
+      {
+        name: 'with runs',
+        doc: v2({ pct: 94.87, usecases: { total: 2, proven: 1, failing: 1 }, criteria: { total: 16, proven: 15 } }, { pct: 83.33, state: 'partial', criteria: 6, proven: 5 }),
+        provenPct: 95,
+        failing: 1,
+        ucProven: 83,
+      },
+      {
+        name: 'nothing run yet',
+        doc: v2({ pct: 0, usecases: { total: 2, proven: 0, failing: 0 }, criteria: { total: 16, proven: 0 }, note: 'nothing_run_yet' }, { pct: 0, state: 'not_run', criteria: 6, proven: 0 }),
+        provenPct: undefined,
+        failing: 0,
+        ucProven: undefined,
+      },
+    ]
+    for (const c of cases) {
+      expect(parseCoverGaps(c.doc)).toEqual({
+        state: 'ready',
+        designedPct: 81,
+        provenPct: c.provenPct,
+        failing: c.failing,
+        useCases: [
+          {
+            id: 'uc-3',
+            title: 'Find a product by name',
+            risk: 'med',
+            designed: 83,
+            proven: c.ucProven,
+            stale: 0,
+            toDesign: 0,
+            toCover: 1,
+            pending: [{ title: 'A nonblank search counts its results', why: 'a covering test exists but has not run yet', risk: undefined, stage: 'cover', command: 'kane-cli testrun run' }],
+          },
+          { id: 'Saved addresses', title: undefined, risk: undefined, designed: 0, proven: 0, stale: 0, toDesign: 0, toCover: 0, pending: [] },
+        ],
+      })
+    }
+  })
+
   test('a use case lists at most 20 things it owes; its counts still cover them all', () => {
     const pending = Array.from({ length: 25 }, (_, i) => ({ stage: 'cover', title: `ac-${i}` }))
     const a = parseCoverGaps(JSON.stringify({ design_completeness: { pct: 50 }, usecases: [{ id: 'uc-big', design_completeness: { pct: 50 }, pending }] }))

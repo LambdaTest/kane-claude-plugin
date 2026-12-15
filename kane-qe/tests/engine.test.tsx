@@ -110,7 +110,7 @@ describe('drawing', () => {
     for (const surface of ['terminal', 'desktop'] as const) {
       const ui = await $.ui.mount({ ...BAND, surface } as never)
       // A blank row keeps the band clear of the line above it.
-      expect((await ui.find({ type: 'Box' }))?.props.marginTop).toBe(1)
+      expect((await ui.find({ key: 'band' }))?.props.marginTop).toBe(1)
       expect(await ui.find({ type: 'Text', text: /idle/ })).toBeDefined()
       expect(await ui.find({ type: 'Text', text: /assurance/ })).toBeDefined()
       expect(await ui.find({ key: 'open' })).toBeDefined()
@@ -668,6 +668,8 @@ describe('the card in the chat', () => {
       // One line says where and why; the kind is in the pane, behind View steps, so a failed card is as tall as a passed one.
       expect(await card.find({ type: 'Text', text: /^Fill the shipping address$/ })).toBeDefined()
       expect(await card.find({ type: 'Text', text: /functional defect/ })).toBeUndefined()
+      // A long why truncates; the labels beside it keep their width.
+      for (const key of ['card-failure-on', 'card-failure-dot']) expect((await card.find({ key }))?.props.flexShrink).toBe(0)
       expect(await card.find({ type: surface === 'terminal' ? 'Raster' : 'Svg' })).toBeDefined()
       expect(await card.find({ key: 'card-steps' })).toBeDefined()
       expect(await card.find({ key: 'card-evidence' })).toBeDefined()

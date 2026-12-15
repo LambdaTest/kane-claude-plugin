@@ -560,13 +560,21 @@ function chatCard(table: Table, surface: RenderSurface, press: Press, r: Run, no
         {failures && failures.more ? <ui.Text dimColor>{`+${failures.more} more`}</ui.Text> : null}
         {!isSuite && r.status === 'failed' && (r.failure?.where || r.failure?.why) ? (
           <ui.Box key="card-failure" flexDirection="row" gap={1}>
-            {r.failure.where ? <ui.Text dimColor>on</ui.Text> : null}
+            {r.failure.where ? (
+              <ui.Box key="card-failure-on" flexShrink={0}>
+                <ui.Text dimColor>on</ui.Text>
+              </ui.Box>
+            ) : null}
             {r.failure.where ? (
               <ui.Box flexShrink={0}>
                 <ui.Text>{cut(firstLine(r.failure.where), Math.max(16, Math.floor(inner / 2)))}</ui.Text>
               </ui.Box>
             ) : null}
-            {r.failure.where && r.failure.why ? <ui.Text dimColor>·</ui.Text> : null}
+            {r.failure.where && r.failure.why ? (
+              <ui.Box key="card-failure-dot" flexShrink={0}>
+                <ui.Text dimColor>·</ui.Text>
+              </ui.Box>
+            ) : null}
             {r.failure.why ? (
               <ui.Box flexShrink={1}>
                 <ui.Text color={C.coral} wrap="truncate-end">
@@ -1185,7 +1193,7 @@ export const register: Register = (on, options) => {
     else spinSites.delete(e.requestId)
     const press: Press = a => void act($, a).catch(() => undefined)
     return (
-      <table.Box flexDirection="row" gap={1} marginTop={1}>
+      <table.Box key="band" flexDirection="row" gap={1} marginTop={1}>
         {mascot(table, e.surface, model.think, frame)}
         <table.Box flexDirection="column">{model.rows.map(r => line(table, press, r, spinner(table, e.surface, frame)))}</table.Box>
       </table.Box>
