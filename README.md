@@ -67,7 +67,7 @@ Nothing to start. Open Claude Code in a project and the band is there.
 | `/kane history` | Open the History tab |
 | `/kane auto` · `/kane ask` · `/kane off` | What happens after Claude changes code, for this session |
 
-`/config` → kane-qe: **After Claude changes code** (`offer` by default, `auto`, `off`) and **kane-cli command** (default `kane-cli`, used only for the read-only `cover gaps`). Colours follow Claude Code's theme.
+`/config` → kane-qe: **After Claude changes code** (`offer` by default, `auto`, `off`). kane-cli is found on `PATH`. Colours follow Claude Code's theme.
 
 What it never does: it never starts a kane-cli test, and never shows what kane-cli did not report. The commands it runs are `kane-cli cover gaps --json`, `kill -0`, `ps`, `git check-ignore` and `git diff`, and, only when you press *View evidence*, `kane-cli evidence serve <pack>` and `open`. It reads kane-cli's structured output only, with one exception: the viewer link that `evidence serve` prints.
 
