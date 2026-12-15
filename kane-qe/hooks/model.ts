@@ -589,7 +589,8 @@ export const isRunCommand = (command: string): boolean => labelFromCommand(comma
 /** The most a use case's detail lists; its counts still cover every row. */
 const MAX_PENDING = 20
 
-/** `kane-cli cover gaps --json` → what the band and the pane show. */
+/** `kane-cli cover gaps --json` → what the band and the pane show. kane-cli 0.10 and later write `rollup_version: 2`
+ * (one `coverage` figure, designed as counts); earlier releases write `design_completeness.pct` and `proven`. */
 export function parseCoverGaps(text: string): Assurance {
   const start = text.indexOf('{')
   if (start === -1) return { state: 'unknown' }
@@ -600,26 +601,11 @@ export function parseCoverGaps(text: string): Assurance {
     return { state: 'unknown' }
   }
   const pct = (v: unknown): number | undefined => (typeof v === 'number' && Number.isFinite(v) ? Math.round(v) : undefined)
+  if (o.rollup_version === 2) return parseRollupV2(o, pct)
   const proven = o.proven && typeof o.proven === 'object' ? o.proven : undefined
   const started = Date.parse(String(proven?.latest_run?.started_at ?? ''))
   const useCases: UseCase[] = (Array.isArray(o.usecases) ? o.usecases : []).map((u: Record<string, any>) => {
-    const pending: Record<string, any>[] = Array.isArray(u.pending) ? u.pending : []
-    const text = (v: unknown): string | undefined => (typeof v === 'string' && v !== '' ? v : undefined)
-    const owed: Pending[] = pending
-      .filter(p => p && (p.stage === 'design' || p.stage === 'cover'))
-      .slice(0, MAX_PENDING)
-      .map(p => ({ title: text(p.title) ?? text(p.id) ?? text(p.ref) ?? text(p.kind) ?? 'gap', why: text(p.why), risk: text(p.risk), stage: p.stage, command: text(p.ready_command) }))
-    return {
-      id: String(u.id ?? u.title ?? 'use case'),
-      title: text(u.id) ? text(u.title) : undefined,
-      risk: text(u.risk),
-      designed: pct(u.design_completeness?.pct) ?? 0,
-      proven: pct(u.proven?.pct),
-      stale: typeof u.stale_acs === 'number' ? u.stale_acs : 0,
-      toDesign: pending.filter(p => p.stage === 'design').length,
-      toCover: pending.filter(p => p.stage === 'cover').length,
-      pending: owed,
-    }
+    return useCase(u, pct(u.design_completeness?.pct) ?? 0, pct(u.proven?.pct))
   })
   return {
     state: 'ready',
@@ -629,6 +615,46 @@ export function parseCoverGaps(text: string): Assurance {
     blocked: typeof proven?.blocked === 'number' ? proven.blocked : undefined,
     lastRunAt: Number.isFinite(started) ? started : undefined,
     useCases,
+  }
+}
+
+/** The `rollup_version: 2` document: designed is a count of criteria, proven is `coverage.pct` unless nothing has run.
+ * It carries no blocked count and no last-run time. */
+function parseRollupV2(o: Record<string, any>, pct: (v: unknown) => number | undefined): Assurance {
+  const ratio = (n: unknown, of: unknown): number | undefined =>
+    typeof n === 'number' && typeof of === 'number' && of > 0 ? Math.round((100 * n) / of) : undefined
+  const counts = /^(\d+)\/(\d+)$/.exec(String(o.design_completeness?.acs_designed ?? ''))
+  const failing = o.coverage?.usecases?.failing
+  const useCases: UseCase[] = (Array.isArray(o.usecases) ? o.usecases : []).map((u: Record<string, any>) =>
+    useCase(u, ratio(u.designed?.criteria, u.designed?.of) ?? 0, u.coverage?.state === 'not_run' ? undefined : pct(u.coverage?.pct)),
+  )
+  return {
+    state: 'ready',
+    designedPct: (counts ? ratio(Number(counts[1]), Number(counts[2])) : undefined) ?? 0,
+    provenPct: o.coverage?.note === 'nothing_run_yet' ? undefined : pct(o.coverage?.pct),
+    failing: typeof failing === 'number' ? failing : undefined,
+    useCases,
+  }
+}
+
+/** One use case of either document, with its designed and proven figures already read. */
+function useCase(u: Record<string, any>, designed: number, proven: number | undefined): UseCase {
+  const pending: Record<string, any>[] = Array.isArray(u.pending) ? u.pending : []
+  const text = (v: unknown): string | undefined => (typeof v === 'string' && v !== '' ? v : undefined)
+  const owed: Pending[] = pending
+    .filter(p => p && (p.stage === 'design' || p.stage === 'cover'))
+    .slice(0, MAX_PENDING)
+    .map(p => ({ title: text(p.title) ?? text(p.id) ?? text(p.ref) ?? text(p.kind) ?? 'gap', why: text(p.why), risk: text(p.risk), stage: p.stage, command: text(p.ready_command) }))
+  return {
+    id: String(u.id ?? u.title ?? 'use case'),
+    title: text(u.id) ? text(u.title) : undefined,
+    risk: text(u.risk),
+    designed,
+    proven,
+    stale: typeof u.stale_acs === 'number' ? u.stale_acs : 0,
+    toDesign: pending.filter(p => p.stage === 'design').length,
+    toCover: pending.filter(p => p.stage === 'cover').length,
+    pending: owed,
   }
 }
 
